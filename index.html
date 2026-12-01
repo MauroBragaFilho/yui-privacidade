@@ -12,6 +12,8 @@
   h2 { font-size: 19px; margin: 32px 0 8px; color: #c9a0ff; }
   p, li { color: #d8d8dc; }
   .meta { color: #a1a1aa; font-size: 14px; }
+  .rascunho { border: 1px solid #c9a0ff; border-radius: 8px; padding: 12px 16px; background: #1b1424; }
+  .pendente { background: #3a2a00; color: #ffd37a; padding: 0 4px; border-radius: 4px; }
   a { color: #c9a0ff; }
   ul { padding-left: 22px; }
 </style>
@@ -19,39 +21,86 @@
 <body>
 <main>
 <h1>Política de Privacidade — Yui na live</h1>
-<p class="meta">Versão 1.0 · publicada em 29/11/2026 · responsável: Mauro Braga</p>
+<p class="meta">Versão 1.1 · publicada em 01/12/2026 · responsável: Mauro Braga · <a href="v1.0.html">versão anterior (1.0)</a></p>
+<p class="rascunho">Esta versão substitui a 1.0. O que mudou: a Yui passa a entrar nas lives de canais que o responsável por ela incluiu manualmente e em que ela é <strong>moderadora</strong>, sem cadastro pelo Discord, e só depois de o dono do canal comprovar que o canal é dele. As seções 3 a 6 explicam como isso funciona.</p>
 
 <h2>1. O que é</h2>
-<p>A Yui é uma assistente pessoal criada por Mauro Braga. Com a sua autorização, ela pode participar do chat das suas lives no YouTube: ler as mensagens do chat enquanto a live está no ar e responder no próprio chat. Para isso, a Yui usa os <strong>Serviços da API do YouTube</strong>.</p>
-<p>Ao autorizar, você concorda com os <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a> e com a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>, além desta política.</p>
+<p>A Yui é uma assistente pessoal criada por Mauro Braga. É uma <strong>inteligência artificial</strong>: no chat ela conversa de forma natural, nunca diz ser humana e, se alguém perguntar, confirma que é uma IA. Com a autorização do dono do canal, ela pode participar do chat das lives no YouTube: ler as mensagens enquanto a live está no ar e responder no próprio chat. Para isso, a Yui usa os <strong>Serviços da API do YouTube</strong>.</p>
+<p>Ao autorizar, o dono do canal concorda com os <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a> e com a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>, além desta política. A Yui só usa os dados obtidos pela API do YouTube para as finalidades descritas aqui. A Yui usa apenas a API documentada do YouTube.</p>
 
-<h2>2. Quais dados a Yui acessa</h2>
+<h2>2. O que quem participa do chat precisa saber</h2>
+<p>A Yui entra no chat com uma saudação curta e <strong>só responde a quem a chama pelo nome</strong>. Ela não se apresenta como inteligência artificial a cada mensagem, mas <strong>nunca diz ser humana</strong> e, <strong>se alguém perguntar, confirma que é uma IA</strong>. As mensagens que a chamam pelo nome são processadas por uma inteligência artificial externa para gerar as respostas (seção 8). Esta política fica disponível <strong>antes e durante a live</strong>: no perfil do canal da Yui no YouTube e, quando o dono do canal quiser, na descrição da live. Quem participa do chat não precisa ter conta nem cadastro com a Yui, e não há clique individual de aceite.</p>
+
+<h2>3. Em que lives a Yui entra</h2>
 <ul>
-  <li><strong>Mensagens do chat da live</strong>, na hora, enquanto a Yui está na sua live.</li>
-  <li><strong>Identificação do canal</strong> (o ID do canal) e o <strong>vínculo de autorização</strong> que você concedeu, para saber em qual live ela pode entrar.</li>
-  <li>O nome do canal é consultado na hora, quando necessário, e não fica guardado.</li>
+  <li><strong>Só em canais incluídos manualmente.</strong> Quem decide quais canais a Yui acompanha é Mauro Braga, que os inclui um a um. A Yui não procura lives, não entra em chat de pessoa desconhecida e não entra por convite de ninguém do chat.</li>
+  <li><strong>Só com a autorização do dono do canal.</strong> O dono do canal dá um <strong>aceite</strong>, que Mauro Braga registra com: o identificador do canal, o responsável pelo canal, a versão desta política que foi aceita, o provedor de inteligência artificial informado, a data, a confirmação de que o dono autorizou e o resultado da verificação de moderação. Esse aceite documenta a decisão consciente do dono do canal e vale por <strong>365 dias</strong>; deixa de valer antes disso se esta política ou o provedor de inteligência artificial mudarem.</li>
+  <li><strong>Só depois de o próprio dono do canal comprovar que o canal é dele.</strong> Um canal incluído por Mauro Braga começa como <strong>pendente</strong>, e a Yui não entra nas lives dele. Para comprovar, o dono do canal coloca na descrição do canal no YouTube um <strong>código de uso único</strong>, válido por 7 dias; a Yui confere o código pela API do YouTube, comparando o <strong>identificador do canal</strong> (nunca só o nome). Confirmado, o canal passa a <strong>verificado</strong> e o código pode ser tirado da descrição. Mauro Braga pode indicar um canal, mas não pode fazer essa comprovação no lugar do dono do canal.</li>
+  <li><strong>Só se a Yui for moderadora do chat.</strong> A moderação é a autorização técnica contínua (seção 4).</li>
+  <li>O avisador de lives do YouTube que a Yui usa só olha os canais dessa lista.</li>
 </ul>
 
-<h2>3. O que a Yui não guarda</h2>
-<p>A Yui <strong>não armazena</strong> as mensagens do chat, as perguntas nem as respostas em bancos de dados, arquivos ou registros. O processamento é temporário, em memória, e termina com a resposta.</p>
-<p>O que fica guardado é só o necessário para funcionar: o vínculo de autorização e o seu perfil de uso (enquanto você mantiver a autorização) e um registro de auditoria com <strong>códigos técnicos</strong>, sem o conteúdo das mensagens, mantido por no máximo <strong>2 meses</strong>.</p>
+<h2>4. A moderação como autorização, e a verificação antes de tudo</h2>
+<p>Quando uma live de um canal verificado começa, a Yui entra primeiro em <strong>modo de verificação</strong>. O YouTube só mostra a marca de moderadora nas mensagens da <strong>própria conta dela</strong>, então ela escreve <strong>uma única saudação fixa</strong>, sem inteligência artificial, e confere se essa mensagem aparece no chat com a marca de moderadora. Neste modo a Yui:</p>
+<ul>
+  <li><strong>não envia nada à inteligência artificial</strong>, <strong>não responde a ninguém</strong> e <strong>não guarda nenhuma mensagem</strong>: cada mensagem é olhada só para ver quem a escreveu e se tem a marca, e é descartada na hora;</li>
+  <li>se a frase aparecer <strong>sem</strong> a marca, se o envio falhar ou se não der para conferir dentro do prazo (hoje 10 minutos), <strong>sai</strong> e não volta mais naquela live, nem depois de reiniciar;</li>
+  <li>não repete a saudação a cada reconexão; depois de uma reconexão, só valem mensagens novas para confirmar a marca.</li>
+</ul>
+<p>A confirmação vale por <strong>10 minutos</strong>. Quando ela vence, antes de responder de novo a Yui manda uma frase fixa curta (sem inteligência artificial) e só continua se ela aparecer com a marca de moderadora.</p>
+<p>Só depois de confirmada a moderação é que o processamento das mensagens para gerar respostas pode acontecer. Se houver dúvida, a Yui <strong>não funciona</strong>.</p>
 
-<h2>4. Com quem os dados são compartilhados</h2>
-<p>Para gerar as respostas, o texto das mensagens do chat é enviado ao provedor de inteligência artificial <strong>Groq</strong> (<a href="https://groq.com/privacy-policy/">política de privacidade da Groq</a>). A conta usada está configurada com <strong>retenção zero de dados</strong> (Zero Data Retention): a Groq processa o pedido e não guarda o conteúdo, e não o usa para treinar modelos.</p>
+<h2>5. Quando a Yui para: revogação</h2>
+<ul>
+  <li><strong>Perdeu a moderação</strong> (ou o YouTube negou a permissão): a Yui para <strong>na hora</strong>, cancela o que estava pendente, descarta as mensagens que ainda não tinha processado, encerra a sessão e <strong>não volta</strong> naquela live, nem depois de reiniciar.</li>
+  <li><strong>O dono do canal pede para parar</strong> ou revoga a autorização: Mauro Braga tira o canal da lista (o canal passa a <strong>revogado</strong>) e a Yui sai imediatamente; nenhuma resposta que estava pendente é enviada depois. A revogação também pode ser feita pela Conta Google: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Um canal revogado não volta sozinho: para voltar, é preciso um novo registro e uma nova comprovação feita pelo próprio dono do canal (seção 3).</li>
+  <li><strong>Troca de dono do canal:</strong> a autorização anterior deixa de valer; é preciso uma nova autorização, um novo registro e uma nova comprovação.</li>
+  <li><strong>Fim da live</strong>: a Yui sai sozinha. <strong>Limite de 4 horas</strong> por live: ela sai e não volta naquela live.</li>
+  <li>Se a política mudar de versão, os canais registrados na versão anterior deixam de valer até serem autorizados de novo.</li>
+</ul>
+
+<h2>6. Configuração por canal</h2>
+<p>Cada canal tem um perfil simples, escolhido a partir de uma lista fechada, administrado por Mauro Braga com a opinião do dono do canal: com que frequência a Yui puxa assunto, se ela responde só quando chamada pelo nome e que assuntos evitar. <strong>Nenhuma preferência desliga</strong> os avisos no chat, os filtros de conteúdo, os limites de uso ou as proteções de privacidade descritas aqui.</p>
+
+<h2>7. Quais dados a Yui acessa e o que guarda</h2>
+<ul>
+  <li><strong>Mensagens do chat da live</strong>, na hora, enquanto a Yui está na live. Elas podem incluir o nome público de quem escreveu, que a Yui <strong>não guarda</strong> e <strong>não envia à inteligência artificial</strong>.</li>
+  <li><strong>Identificação do canal</strong> (o ID do canal) e o <strong>registro da autorização</strong> da seção 3, enquanto o canal estiver na lista. O nome do canal não é guardado.</li>
+</ul>
+<p>A Yui <strong>não armazena</strong> as mensagens do chat, as perguntas nem as respostas em bancos de dados, arquivos ou registros (<strong>retenção zero de conteúdo</strong>). O processamento é temporário, em memória, e termina com a resposta. A Yui <strong>não monta perfil</strong> de quem participa do chat: não guarda quem escreveu o quê, nem histórico por pessoa.</p>
+<p>Também ficam guardados: números de uso da cota da API do YouTube (sem conteúdo) e um registro de auditoria com <strong>códigos técnicos</strong> (por exemplo: entrou, verificou a moderação, encerrou), que usa um código curto no lugar do ID do canal e <strong>nunca traz o conteúdo das mensagens</strong> nem o nome de quem escreveu. Esse registro é apagado automaticamente em no máximo <strong>2 meses</strong>. A Yui não pede dados pessoais, informações sensíveis nem identificação de ninguém no chat; se uma mensagem trouxer dados pessoais desnecessários, ela não os usa de propósito nem os guarda. Mensagens com telefone, CPF, CEP ou endereço, ou que pedem informações sobre o responsável pela Yui, <strong>não são enviadas à inteligência artificial</strong> e não recebem resposta; e uma resposta que peça contato ou dado pessoal é descartada antes de ir ao chat.</p>
+
+<h2>8. Com quem os dados são compartilhados e a transferência internacional</h2>
+<p>Para gerar as respostas, só depois de confirmada a moderação, o <strong>texto</strong> das mensagens do chat (sem nomes, menções, e-mails, links de canal nem identificadores) é enviado <strong>somente</strong> ao provedor de inteligência artificial <strong>Groq</strong> (<a href="https://groq.com/privacy-policy/">política de privacidade da Groq</a>), pela API de desenvolvedor da Groq, no <strong>plano gratuito</strong>. Se a Groq estiver indisponível, a Yui simplesmente não responde: ela não troca sozinha para outro provedor.</p>
+<p>O processamento pela Groq acontece nos <strong>Estados Unidos</strong>, o que é uma <strong>transferência internacional de dados pessoais</strong>, sujeita ao art. 33 da LGPD e à Resolução CD/ANPD nº 19/2024. Ela é feita com base na adesão do responsável aos <strong>Termos de Serviço</strong> e à <strong>Política de Privacidade de desenvolvedor</strong> da Groq, que trazem estas salvaguardas contratuais, somadas à configuração da conta (<a href="https://console.groq.com/docs/your-data">controle de dados da Groq</a>):</p>
+<ul>
+  <li><strong>Sem treinamento:</strong> a Groq não usa as mensagens nem as respostas para treinar ou ajustar modelos.</li>
+  <li><strong>Retenção zero de dados</strong> (Zero Data Retention, ativada na conta): o conteúdo é processado só em trânsito, para gerar a resposta, e não é guardado pela Groq.</li>
+</ul>
 <p>Os dados não são vendidos nem compartilhados com mais ninguém.</p>
 
-<h2>5. Seus controles</h2>
+<h2>9. Base legal do tratamento</h2>
+<p>Para quem participa do chat, o tratamento das mensagens se baseia no <strong>legítimo interesse</strong> (Lei Geral de Proteção de Dados, Lei 13.709/2018, art. 7º, IX): permitir que a Yui converse num chat público, a pedido do dono do canal, de forma transparente. O responsável fez uma avaliação documentada desse interesse (finalidade, necessidade, equilíbrio com os seus direitos e as salvaguardas acima) e a mantém atualizada. Por isso <strong>não há consentimento individual</strong> de quem participa do chat: no lugar dele há esta política disponível antes e durante a live (seção 2), a confirmação de que a Yui é uma IA para quem perguntar, a <strong>minimização</strong> dos dados e o seu direito de se opor (seção 11): basta não chamar a Yui pelo nome, porque ela só processa as mensagens que a chamam.</p>
+<p>Para o dono do canal, a base é a autorização dele, registrada no aceite inicial.</p>
+
+<h2>10. Crianças e adolescentes</h2>
+<p>A Yui não é um serviço destinado a crianças. Ela não pede idade, dados pessoais nem identificação de quem participa do chat, e o tratamento de qualquer dado de crianças e adolescentes que apareça numa mensagem segue o seu melhor interesse: a mensagem é usada apenas para a resposta naquele momento e não é guardada.</p>
+
+<h2>11. Seus direitos e como exercê-los</h2>
+<p>Quem participa do chat, e qualquer pessoa cujos dados pessoais possam aparecer numa mensagem, tem os direitos do art. 18 da LGPD, como a confirmação de que há tratamento, o acesso, a correção, a eliminação, a informação sobre com quem os dados são compartilhados e a <strong>oposição</strong> ao tratamento feito com base no legítimo interesse. Como as mensagens não são guardadas, normalmente não há histórico a acessar ou apagar; mesmo assim o pedido é recebido, respondido e, quando houver algo a fazer, atendido.</p>
 <ul>
-  <li><strong>Apagar meus dados</strong> e <strong>revogar a autorização</strong> apagam o vínculo e o perfil <strong>na hora</strong>.</li>
-  <li>Você também pode revogar o acesso da Yui pela página de permissões da sua Conta Google: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-  <li>Depois da revogação, a Yui não entra mais na sua live.</li>
+  <li><strong>Como pedir:</strong> escreva para <a href="mailto:obragafilho00@gmail.com">obragafilho00@gmail.com</a>. O pedido é <strong>gratuito</strong> e não exige conta nem cadastro.</li>
+  <li>Os pedidos são respondidos em até <strong>15 dias</strong>.</li>
+  <li><strong>Oposição:</strong> se você não quer que as suas mensagens sejam processadas, você pode escrever para o contato acima. Na prática, o jeito mais rápido de interromper o processamento de uma live é pedir ao dono do canal ou ao responsável que a Yui saia dela (a Yui sai na hora).</li>
+  <li>O dono do canal <strong>não exerce</strong> os direitos de quem participa do chat; esses pedidos vão direto ao responsável.</li>
+  <li>Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</li>
 </ul>
 
-<h2>6. Contato</h2>
-<p>Responsável: <strong>Mauro Braga</strong> — <a href="mailto:obragafilho00@gmail.com">obragafilho00@gmail.com</a></p>
+<h2>12. Responsável</h2>
+<p>Responsável: <strong>Mauro Braga</strong> — contato para direitos e dúvidas: <a href="mailto:obragafilho00@gmail.com">obragafilho00@gmail.com</a>.</p>
 
-<h2>7. Mudanças</h2>
-<p>Se esta política mudar, a versão e a data acima mudam, e o novo texto é apresentado a você antes de valer. Mudanças no provedor de IA também são avisadas antes.</p>
+<h2>13. Mudanças</h2>
+<p>Se esta política mudar, a versão e a data acima mudam, e o novo texto é apresentado ao dono do canal antes de valer; os canais registrados na versão anterior só voltam a valer depois de nova autorização. A troca ou inclusão de um provedor de inteligência artificial sempre gera uma versão nova, avisada e aceita antes de qualquer mensagem passar por ele.</p>
 </main>
 </body>
 </html>
